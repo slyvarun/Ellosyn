@@ -1,0 +1,92 @@
+{
+  "v2/bench_ipsilateral_close.mat": {
+    "mean_cosine_sim": 0.24966937363422864,
+    "median_cosine_sim": 0.24975467245414265,
+    "mean_primary_mle_mm": 14.930584740638732,
+    "median_primary_mle_mm": 9.671431064605713,
+    "mean_temporal_r": 0.8259682698677113,
+    "median_temporal_r": 0.9407852147133697,
+    "mean_cortical_emd_mm": 46.58486923217774,
+    "median_cortical_emd_mm": 41.863643646240234
+  },
+  "v2/bench_mismatched_leadfield.mat": {
+    "mean_cosine_sim": 0.1963157325107839,
+    "median_cosine_sim": 0.19506454454634622,
+    "mean_primary_mle_mm": 35.664931893348694,
+    "median_primary_mle_mm": 30.19528293609619,
+    "mean_temporal_r": 0.8675336826337536,
+    "median_temporal_r": 0.9596471698879333,
+    "mean_cortical_emd_mm": 55.98285886764526,
+    "median_cortical_emd_mm": 52.77964973449707
+  },
+  "v2/bench_multi_4regions_snr20.mat": {
+    "mean_cosine_sim": 0.2161008063322491,
+    "median_cosine_sim": 0.22461461711565828,
+    "mean_primary_mle_mm": 22.36212417602539,
+    "median_primary_mle_mm": 14.617929458618164,
+    "mean_temporal_r": 0.7805381580022298,
+    "median_temporal_r": 0.8921199974642133,
+    "mean_cortical_emd_mm": 50.55579894065857,
+    "median_cortical_emd_mm": 46.92641258239746
+  },
+  "v2/bench_spikes_snr10.mat": {
+    "mean_cosine_sim": 0.20987653342079857,
+    "median_cosine_sim": 0.20926850195760255,
+    "mean_primary_mle_mm": 13.996128327846527,
+    "median_primary_mle_mm": 8.990402221679688,
+    "mean_temporal_r": 0.8557899071819943,
+    "median_temporal_r": 0.9551629124247325,
+    "mean_cortical_emd_mm": 62.356598415374755,
+    "median_cortical_emd_mm": 54.19883918762207
+  },
+  "v2/bench_unequal_deep_superficial.mat": {
+    "mean_cosine_sim": 0.25117540838243374,
+    "median_cosine_sim": 0.24083865729846382,
+    "mean_primary_mle_mm": 12.41899137020111,
+    "median_primary_mle_mm": 9.63126516342163,
+    "mean_temporal_r": 0.8746655052287331,
+    "median_temporal_r": 0.980455084143443,
+    "mean_cortical_emd_mm": 49.03260883331299,
+    "median_cortical_emd_mm": 46.580026626586914
+  },
+  "v2/test_v2_mixed.mat": {
+    "mean_cosine_sim": 0.17804766831542676,
+    "median_cosine_sim": 0.168208415697543,
+    "mean_primary_mle_mm": 28.660678174972535,
+    "median_primary_mle_mm": 19.747349739074707,
+    "mean_temporal_r": 0.7636664930952579,
+    "median_temporal_r": 0.9064447854147779,
+    "mean_cortical_emd_mm": 63.379284404754635,
+    "median_cortical_emd_mm": 58.35162162780762
+  },
+  "v3_realistic/bench_v3_cross_subject_sample.mat": {
+    "mean_cosine_sim": 0.11656237868429901,
+    "median_cosine_sim": 0.11525207428143933,
+    "mean_primary_mle_mm": 29.16435389518738,
+    "median_primary_mle_mm": 18.9600887298584,
+    "mean_temporal_r": 0.774622014856474,
+    "median_temporal_r": 0.9640429915062674,
+    "mean_cortical_emd_mm": 56.015826559066774,
+    "median_cortical_emd_mm": 51.10403633117676
+  },
+  "v3_realistic/bench_v3_hardware_faults.mat": {
+    "mean_cosine_sim": 0.14291836739822303,
+    "median_cosine_sim": 0.129739525390444,
+    "mean_primary_mle_mm": 34.46692175984383,
+    "median_primary_mle_mm": 20.180296897888184,
+    "mean_temporal_r": 0.7483688696203287,
+    "median_temporal_r": 0.951233290809568,
+    "mean_cortical_emd_mm": 57.680958337783814,
+    "median_cortical_emd_mm": 53.67425346374512
+  },
+  "v3_realistic/test_v3_mixed.mat": {
+    "mean_cosine_sim": 0.13840008260590075,
+    "median_cosine_sim": 0.12885213577914253,
+    "mean_primary_mle_mm": 33.065728113651275,
+    "median_primary_mle_mm": 24.319150924682617,
+    "mean_temporal_r": 0.7104384007943956,
+    "median_temporal_r": 0.9291113514241478,
+    "mean_cortical_emd_mm": 57.69424405574799,
+    "median_cortical_emd_mm": 54.2409725189209
+  }
+}

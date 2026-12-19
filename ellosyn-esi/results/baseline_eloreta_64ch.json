@@ -1,0 +1,98 @@
+{
+  "model": "eLORETA-64ch",
+  "lambda": 0.05,
+  "operator_key": "K_005",
+  "montage": "64ch (even subset 0::2)",
+  "benchmarks": [
+    {
+      "suite": "v2",
+      "split": "test/test_v2_mixed.mat",
+      "trials": 1000,
+      "GLE_mm_mean": 39.323,
+      "GLE_mm_median": 33.007,
+      "EMD_mm_mean": 65.942,
+      "Pearson_r_mean": 0.7265,
+      "elapsed_s": 160.88
+    },
+    {
+      "suite": "v2",
+      "split": "test/bench_ipsilateral_close.mat",
+      "trials": 200,
+      "GLE_mm_mean": 26.085,
+      "GLE_mm_median": 21.314,
+      "EMD_mm_mean": 49.925,
+      "Pearson_r_mean": 0.7701,
+      "elapsed_s": 27.57
+    },
+    {
+      "suite": "v2",
+      "split": "test/bench_spikes_snr10.mat",
+      "trials": 200,
+      "GLE_mm_mean": 35.042,
+      "GLE_mm_median": 25.04,
+      "EMD_mm_mean": 58.411,
+      "Pearson_r_mean": 0.7698,
+      "elapsed_s": 40.34
+    },
+    {
+      "suite": "v2",
+      "split": "test/bench_mismatched_leadfield.mat",
+      "trials": 200,
+      "GLE_mm_mean": 39.915,
+      "GLE_mm_median": 30.025,
+      "EMD_mm_mean": 66.096,
+      "Pearson_r_mean": 0.8409,
+      "elapsed_s": 30.61
+    },
+    {
+      "suite": "v2",
+      "split": "test/bench_unequal_deep_superficial.mat",
+      "trials": 200,
+      "GLE_mm_mean": 27.585,
+      "GLE_mm_median": 18.761,
+      "EMD_mm_mean": 54.819,
+      "Pearson_r_mean": 0.8697,
+      "elapsed_s": 23.6
+    },
+    {
+      "suite": "v2",
+      "split": "test/bench_multi_4regions_snr20.mat",
+      "trials": 200,
+      "GLE_mm_mean": 39.855,
+      "GLE_mm_median": 31.18,
+      "EMD_mm_mean": 64.706,
+      "Pearson_r_mean": 0.7358,
+      "elapsed_s": 29.65
+    },
+    {
+      "suite": "v3_realistic",
+      "split": "test/test_v3_mixed.mat",
+      "trials": 800,
+      "GLE_mm_mean": 41.918,
+      "GLE_mm_median": 35.245,
+      "EMD_mm_mean": 68.719,
+      "Pearson_r_mean": 0.717,
+      "elapsed_s": 212.79
+    },
+    {
+      "suite": "v3_realistic",
+      "split": "test/bench_v3_cross_subject_sample.mat",
+      "trials": 200,
+      "GLE_mm_mean": 38.741,
+      "GLE_mm_median": 30.05,
+      "EMD_mm_mean": 65.235,
+      "Pearson_r_mean": 0.7715,
+      "elapsed_s": 17.75
+    },
+    {
+      "suite": "v3_realistic",
+      "split": "test/bench_v3_hardware_faults.mat",
+      "trials": 200,
+      "GLE_mm_mean": 44.74,
+      "GLE_mm_median": 32.501,
+      "EMD_mm_mean": 69.859,
+      "Pearson_r_mean": 0.7551,
+      "elapsed_s": 17.45
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "checkpoint": "checkpoints/omninet_final_v3.pt",
+  "checkpoint_epoch": 16,
+  "n_params": 10466,
+  "input_shape": [
+    1,
+    128,
+    100
+  ],
+  "exports": {
+    "onnx_path": "exports/omninet_final_v3.onnx",
+    "onnx_size_mb": 20.209,
+    "openvino_xml_path": "exports/omninet_fp16.xml",
+    "openvino_xml_kb": 375.77,
+    "openvino_bin_mb": 10.087
+  },
+  "parity": {
+    "onnxruntime_cpu": {
+      "max_abs_diff": 1.7e-05,
+      "rel_l2_err": 0.000425,
+      "cosine_sim": 1.0
+    },
+    "openvino_fp16_CPU": {
+      "max_abs_diff": 0.000484,
+      "rel_l2_err": 0.002061,
+      "cosine_sim": 0.999999
+    },
+    "openvino_fp16_GPU.0": {
+      "max_abs_diff": 0.001295,
+      "rel_l2_err": 0.009024,
+      "cosine_sim": 0.999962
+    },
+    "openvino_onnx_GPU.1": {
+      "max_abs_diff": 0.0,
+      "rel_l2_err": 4e-06,
+      "cosine_sim": 1.000001
+    }
+  },
+  "latency": {
+    "pytorch_cpu": {
+      "mean_ms": 320.657,
+      "median_ms": 432.11,
+      "p95_ms": 479.089,
+      "min_ms": 144.081
+    },
+    "pytorch_cuda": {
+      "mean_ms": 20.118,
+      "median_ms": 19.884,
+      "p95_ms": 20.778,
+      "min_ms": 19.568
+    },
+    "onnxruntime_cpu": {
+      "mean_ms": 158.346,
+      "median_ms": 156.513,
+      "p95_ms": 182.095,
+      "min_ms": 135.428
+    },
+    "openvino_fp16_CPU": {
+      "mean_ms": 106.647,
+      "median_ms": 105.97,
+      "p95_ms": 125.123,
+      "min_ms": 87.507,
+      "device_name": "13th Gen Intel(R) Core(TM) i5-13450HX"
+    },
+    "openvino_fp16_GPU.0": {
+      "mean_ms": 180.233,
+      "median_ms": 180.155,
+      "p95_ms": 183.303,
+      "min_ms": 175.998,
+      "device_name": "Intel(R) RaptorLake-S Mobile Graphics Controller (iGPU)"
+    },
+    "openvino_fp16_GPU.1": {
+      "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU (dGPU)",
+      "error": "Exception from src\\inference\\src\\cpp\\core.cpp:120:"
+    },
+    "openvino_onnx_GPU.1": {
+      "mean_ms": 16.481,
+      "median_ms": 16.248,
+      "p95_ms": 18.079,
+      "min_ms": 16.084,
+      "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU (dGPU)"
+    }
+  }
+}

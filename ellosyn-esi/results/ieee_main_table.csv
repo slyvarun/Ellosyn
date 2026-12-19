@@ -1,0 +1,10 @@
+suite,split,trials,eloreta_GLE_mm_mean,omninet_GLE_mm_mean,eloreta_GLE_mm_median,omninet_GLE_mm_median,omninet_GLE_mm_std,eloreta_EMD_mm_mean,omninet_EMD_mm_mean,eloreta_EMD_mm_median,omninet_EMD_mm_median,omninet_EMD_mm_std,eloreta_Pearson_r_mean,omninet_Pearson_r_mean,omninet_Pearson_r_std,eloreta_Abs_Pearson_r_mean,omninet_Abs_Pearson_r_mean,omninet_Spatial_cos_mean,elapsed_s
+v2,test/test_v2_mixed.mat,1000,39.155,35.454,32.325,22.218,41.061,64.705,47.965,61.428,42.769,31.561,0.7262,0.7773,0.3654,0.8217,0.8354,0.3939,170.78
+v2,test/bench_ipsilateral_close.mat,200,24.078,9.505,18.371,5.941,12.311,47.564,16.448,37.616,12.031,16.247,0.7726,0.7986,0.3352,0.8511,0.8413,0.639,25.38
+v2,test/bench_spikes_snr10.mat,200,34.746,32.105,22.559,11.493,52.437,56.836,41.287,53.361,30.649,32.716,0.781,0.806,0.3996,0.8733,0.8804,0.536,35.88
+v2,test/bench_mismatched_leadfield.mat,200,39.354,35.792,28.596,20.622,42.668,65.701,48.415,61.322,39.303,28.769,0.8452,0.8648,0.2251,0.867,0.8724,0.3725,26.17
+v2,test/bench_unequal_deep_superficial.mat,200,25.702,14.899,17.508,3.957,39.157,53.442,40.817,49.674,35.804,21.474,0.8717,0.8711,0.3447,0.9294,0.9263,0.6579,28.92
+v2,test/bench_multi_4regions_snr20.mat,200,40.862,40.122,32.524,28.861,41.756,64.623,56.382,61.693,54.679,32.514,0.7274,0.766,0.3449,0.8083,0.814,0.4415,38.62
+v3_realistic,test/test_v3_mixed.mat,800,41.156,38.493,34.487,25.04,41.972,67.643,51.947,65.984,46.348,32.041,0.7104,0.7627,0.4146,0.8458,0.8423,0.3233,158.38
+v3_realistic,test/bench_v3_cross_subject_sample.mat,200,39.016,40.023,26.967,22.25,48.351,64.106,50.846,56.096,41.354,31.791,0.7746,0.7971,0.3991,0.8732,0.87,0.2353,37.68
+v3_realistic,test/bench_v3_hardware_faults.mat,200,42.37,37.516,32.107,25.524,39.89,68.247,53.678,63.005,47.684,32.322,0.7484,0.7826,0.4101,0.8817,0.8611,0.3312,37.62

@@ -1,0 +1,75 @@
+# Ellosyn Omni-1 Master Configuration (Verified against frozen kaggle_dataset v1.0)
+seed: 42
+
+dataset:
+  # "auto" checks --data-root, ELLOSYN_DATA_ROOT, ../kaggle_dataset, ./kaggle_dataset, ../data, ./data
+  root: "auto"
+  fs_hz: 100
+  nt: 100
+  n_channels: 128
+  n_sources: 2052
+  n_hemi_sources: 1026
+
+  v2:
+    dir: "v2"
+    leadfield_mat: "Lead_Field.mat"
+    leadfield_key: "L"
+    dist_mat: "G_short_dist_mat.mat"
+    dist_key: "G_short_dist_mat"
+    operators_mat: "eLORETA_operators.mat"
+    operator_keys:
+      low: "K_0005"
+      mid: "K_005"
+      high: "K_025"
+    train_glob: "train/train_v2_part_*.mat"
+    val_file: "val/val_v2_dataset.mat"
+    test_files:
+      - "test/test_v2_mixed.mat"
+      - "test/bench_ipsilateral_close.mat"
+      - "test/bench_spikes_snr10.mat"
+      - "test/bench_mismatched_leadfield.mat"
+      - "test/bench_unequal_deep_superficial.mat"
+      - "test/bench_multi_4regions_snr20.mat"
+
+  v3_realistic:
+    dir: "v3_realistic"
+    leadfield_mat: "Lead_Field.mat"
+    leadfield_key: "L"
+    dist_mat: "G_short_dist_mat.mat"
+    dist_key: "G_short_dist_mat"
+    operators_mat: "eLORETA_operators.mat"
+    operator_keys:
+      low: "K_0005"
+      mid: "K_005"
+      high: "K_025"
+    train_glob: "train/train_v3_part_*.mat"
+    val_file: "val/val_v3_dataset.mat"
+    test_files:
+      - "test/test_v3_mixed.mat"
+      - "test/bench_v3_cross_subject_sample.mat"
+      - "test/bench_v3_hardware_faults.mat"
+    real_human_file: "test/real_human_audvis_evoked.mat"
+
+  h5_keys:
+    eeg: "EEG"              # stored as (N_trials * 100, 128) float32
+    source: "source"        # stored as (N_trials * 100, 2052) float32
+    eloreta: "S_eloreta"    # stored as (N_trials * 100, 2052) float32 in val/ and test/
+    trial_regions: "trial_regions"
+    trial_centers: "trial_centers"
+    trial_snr_sensor: "trial_snr_sensor"
+    trial_waveform: "trial_waveform"
+    trial_is_ipsi: "trial_is_ipsi"
+    fs: "fs"
+    nt: "Nt"
+
+physics:
+  graph_radius_mm: 15.0
+  cross_hemi_sentinel_mm: 200.0
+  apply_car: true
+
+evaluation:
+  gle_power_threshold: 0.50
+  emd_top_k: 80
+  baseline_lambda_key: "K_005"
+  baseline_out_json: "results/baseline_eloreta.json"
+  baseline_out_csv: "results/baseline_eloreta.csv"

@@ -1,0 +1,93 @@
+{
+  "file": "C:\\projects\\startup Source localization\\kaggle_dataset\\v3_realistic\\test\\real_human_audvis_evoked.mat",
+  "conditions": {
+    "Auditory_Left_128ch": {
+      "peak_dipole": 1345,
+      "peak_lobe": "RH Temporal",
+      "peak_xyz_mm": [
+        37.6,
+        12.4,
+        -37.9
+      ],
+      "lh_energy_fraction": 0.5,
+      "fwd_cosine": 0.9987
+    },
+    "Auditory_Left_64ch": {
+      "peak_dipole": 525,
+      "peak_lobe": "LH Medial / Limbic",
+      "peak_xyz_mm": [
+        -17.5,
+        28.3,
+        -21.9
+      ],
+      "lh_energy_fraction": 0.5,
+      "fwd_cosine": 0.9977
+    },
+    "Auditory_Right_128ch": {
+      "peak_dipole": 1345,
+      "peak_lobe": "RH Temporal",
+      "peak_xyz_mm": [
+        37.6,
+        12.4,
+        -37.9
+      ],
+      "lh_energy_fraction": 0.5,
+      "fwd_cosine": 0.9984
+    },
+    "Auditory_Right_64ch": {
+      "peak_dipole": 526,
+      "peak_lobe": "LH Frontal",
+      "peak_xyz_mm": [
+        -16.3,
+        56.3,
+        -12.3
+      ],
+      "lh_energy_fraction": 0.5,
+      "fwd_cosine": 0.9973
+    },
+    "Visual_Left_128ch": {
+      "peak_dipole": 1149,
+      "peak_lobe": "RH Occipital",
+      "peak_xyz_mm": [
+        25.8,
+        -77.4,
+        18.0
+      ],
+      "lh_energy_fraction": 0.4998,
+      "fwd_cosine": 0.9975
+    },
+    "Visual_Left_64ch": {
+      "peak_dipole": 2016,
+      "peak_lobe": "RH Occipital",
+      "peak_xyz_mm": [
+        28.0,
+        -88.0,
+        2.0
+      ],
+      "lh_energy_fraction": 0.4998,
+      "fwd_cosine": 0.9955
+    },
+    "Visual_Right_128ch": {
+      "peak_dipole": 1188,
+      "peak_lobe": "RH Medial / Limbic",
+      "peak_xyz_mm": [
+        12.5,
+        25.9,
+        -16.0
+      ],
+      "lh_energy_fraction": 0.5001,
+      "fwd_cosine": 0.9989
+    },
+    "Visual_Right_64ch": {
+      "peak_dipole": 1188,
+      "peak_lobe": "RH Medial / Limbic",
+      "peak_xyz_mm": [
+        12.5,
+        25.9,
+        -16.0
+      ],
+      "lh_energy_fraction": 0.5001,
+      "fwd_cosine": 0.998
+    }
+  }
+}

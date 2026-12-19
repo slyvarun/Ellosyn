@@ -1,0 +1,10 @@
+suite,split,trials,GLE_mm_mean,GLE_mm_std,GLE_mm_median,EMD_mm_mean,EMD_mm_std,EMD_mm_median,Pearson_r_mean,Pearson_r_std,Abs_Pearson_r_mean,elapsed_s
+v2,test/test_v2_mixed.mat,1000,39.155,28.132,32.325,64.705,27.05,61.428,0.7262,0.4391,0.8217,96.25
+v2,test/bench_ipsilateral_close.mat,200,24.078,14.505,18.371,47.564,25.548,37.616,0.7726,0.407,0.8511,8.69
+v2,test/bench_spikes_snr10.mat,200,34.746,33.942,22.559,56.836,25.522,53.361,0.781,0.4358,0.8733,12.39
+v2,test/bench_mismatched_leadfield.mat,200,39.354,29.62,28.596,65.701,22.513,61.322,0.8452,0.2834,0.867,9.0
+v2,test/bench_unequal_deep_superficial.mat,200,25.702,23.334,17.508,53.442,18.042,49.674,0.8717,0.3502,0.9294,10.18
+v2,test/bench_multi_4regions_snr20.mat,200,40.862,32.081,32.524,64.623,26.638,61.693,0.7274,0.4131,0.8083,12.26
+v3_realistic,test/test_v3_mixed.mat,800,41.156,29.85,34.487,67.643,26.498,65.984,0.7104,0.5051,0.8458,131.85
+v3_realistic,test/bench_v3_cross_subject_sample.mat,200,39.016,36.462,26.967,64.106,28.021,56.096,0.7746,0.4507,0.8732,34.38
+v3_realistic,test/bench_v3_hardware_faults.mat,200,42.37,34.581,32.107,68.247,28.603,63.005,0.7484,0.4966,0.8817,41.08

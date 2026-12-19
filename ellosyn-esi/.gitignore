@@ -1,0 +1,25 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+.env/
+
+# Large datasets (kept outside or linked; frozen kaggle_dataset v1.0)
+data/
+kaggle_dataset/
+*.mat
+*.h5
+*.hdf5
+*.fif
+*.edf
+*.npz
+*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

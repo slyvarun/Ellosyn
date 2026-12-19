@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Virtual env
+venv/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training outputs
+checkpoints/
+runs/
+logs/
+*.pth
+*.pt
+
+# Data (非常重要)
+*.edf
+*.mat
+*.npz
+*.h5
+
+# OS
+.DS_Store
+Thumbs.db

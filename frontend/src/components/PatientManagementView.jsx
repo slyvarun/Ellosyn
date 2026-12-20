@@ -32,7 +32,7 @@ export default function PatientManagementView({
               Patients List — {user.full_name}
             </div>
             <div className="card-sub">
-              Showing recordings saved under account <strong>@{user.username}</strong> ({user.role}). Stored locally in patient_sim_data.
+              Showing recordings saved under <strong>@{user.username}</strong> ({user.role}).
             </div>
           </div>
           <button className="btn btn-primary" onClick={onOpenUpload} style={{ height: 34, padding: "0 14px" }}>
@@ -56,7 +56,7 @@ export default function PatientManagementView({
                 gap: 10,
               }}
             >
-              <FolderPlus size={34} color="#1d4ed8" />
+              <FolderPlus size={34} color="#0f766e" />
               <div style={{ fontWeight: 700, fontSize: 15, color: "#0f172a" }}>
                 No patients added for @{user.username} yet
               </div>

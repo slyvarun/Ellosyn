@@ -129,7 +129,7 @@ export function drawMriSlice(canvas, slice, cross, labels) {
   if (cross) {
     const cx = cross[0] * w;
     const cy = cross[1] * h;
-    ctx.strokeStyle = "#38bdf8";
+    ctx.strokeStyle = "#0d9488";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(cx, 0);
@@ -176,7 +176,7 @@ function drawTopomap(canvas, sensorXyzMm, values) {
     const py = cy - (sy / 100.0) * rHead;
     const v = values[i];
     const mag = Math.min(1, Math.abs(v));
-    ctx.fillStyle = v >= 0 ? `rgba(220, 38, 38, ${0.18 + 0.82 * mag})` : `rgba(29, 78, 216, ${0.18 + 0.82 * mag})`;
+    ctx.fillStyle = v >= 0 ? `rgba(185, 28, 28, ${0.18 + 0.82 * mag})` : `rgba(15, 118, 110, ${0.18 + 0.82 * mag})`;
     ctx.beginPath();
     ctx.arc(px, py, 2.0, 0, Math.PI * 2);
     ctx.fill();

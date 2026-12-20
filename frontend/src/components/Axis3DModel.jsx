@@ -100,7 +100,7 @@ export default function Axis3DModel({ anatomy, windowData }) {
     // MNI RAS Stereotactic Axes (+X Right=Red, +Y Anterior=Green, +Z Superior=Blue)
     scene.add(new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-96, 0, 0), 192, 0xdc2626, 9, 5));
     scene.add(new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -114, 0), 228, 0x059669, 9, 5));
-    scene.add(new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -96), 192, 0x1d4ed8, 9, 5));
+    scene.add(new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -96), 192, 0x0f766e, 9, 5));
     scene.add(new THREE.Box3Helper(new THREE.Box3(new THREE.Vector3(-96, -114, -96), new THREE.Vector3(96, 114, 96)), 0xe2e8f0));
 
     // Exact basis orientation for each orthogonal plane (no Euler flip ambiguity!)
@@ -137,7 +137,7 @@ export default function Axis3DModel({ anatomy, windowData }) {
 
     const peakDot = new THREE.Mesh(
       new THREE.SphereGeometry(4.5, 16, 16),
-      new THREE.MeshBasicMaterial({ color: 0x1d4ed8 })
+      new THREE.MeshBasicMaterial({ color: 0x0f766e })
     );
     scene.add(peakDot);
 

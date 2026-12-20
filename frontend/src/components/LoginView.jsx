@@ -47,7 +47,7 @@ export default function LoginView({ onAuthenticated }) {
     <div
       style={{
         minHeight: "100vh",
-        background: "#f8fafc",
+        background: "linear-gradient(180deg, #f0fdfa 0%, #ffffff 55%)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -58,18 +58,20 @@ export default function LoginView({ onAuthenticated }) {
         <div
           style={{
             padding: "22px 24px 16px",
-            borderBottom: "1px solid #e2e8f0",
+            borderBottom: "1px solid var(--border)",
             background: "#ffffff",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-            <div className="brand-mark">EO</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+            <div className="brand-mark" style={{ width: 42, height: 42, borderRadius: 10 }}>
+              <img src="/ellosyn-logo.png" alt="Ellosyn" />
+            </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 17, color: "#0f172a" }}>
-                Ellosyn Omni-1 Workstation
+              <div style={{ fontWeight: 700, fontSize: 19, color: "#0f2424", letterSpacing: "0.02em" }}>
+                Ellosyn
               </div>
-              <div style={{ fontSize: 12, color: "#64748b" }}>
-                Clinician Portal · eLORETA Cortical Source Localization
+              <div style={{ fontSize: 12, color: "#526b6a" }}>
+                Clinician Portal · EEG Source Imaging
               </div>
             </div>
           </div>

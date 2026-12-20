@@ -1,16 +1,16 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #f6fafa;
   --surface: #ffffff;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0f172a;
-  --muted: #64748b;
-  --primary: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --danger: #dc2626;
+  --border: #dce8e7;
+  --border-strong: #bdd2d0;
+  --text: #0f2424;
+  --muted: #526b6a;
+  --primary: #0f766e;
+  --primary-soft: #f0fdfa;
+  --danger: #b91c1c;
   --danger-soft: #fef2f2;
-  --success: #047857;
-  --success-soft: #ecfdf5;
+  --success: #0f766e;
+  --success-soft: #f0fdfa;
 }
 
 * {
@@ -53,16 +53,24 @@ html, body, #root {
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
-  background: var(--primary);
-  color: #ffffff;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-title {
@@ -161,7 +169,7 @@ select, .btn {
 }
 
 .btn-primary:hover {
-  background: #1e40af;
+  background: #115e59;
 }
 
 .btn-chip {
@@ -170,14 +178,14 @@ select, .btn {
   font-size: 11px;
   border-radius: 5px;
   border: 1px solid var(--border);
-  background: #f8fafc;
+  background: #ffffff;
   color: var(--text);
   cursor: pointer;
 }
 
 .btn-chip.active {
   background: var(--primary-soft);
-  border-color: #93c5fd;
+  border-color: #99c5c1;
   color: var(--primary);
   font-weight: 600;
 }
@@ -312,7 +320,7 @@ select, .btn {
 .badge-blue {
   background: var(--primary-soft);
   color: var(--primary);
-  border-color: #bfdbfe;
+  border-color: #99c5c1;
 }
 
 .badge-red {
@@ -324,7 +332,7 @@ select, .btn {
 .badge-green {
   background: var(--success-soft);
   color: var(--success);
-  border-color: #a7f3d0;
+  border-color: #99c5c1;
 }
 
 .timeline-dock {
@@ -436,4 +444,115 @@ table.clean-table th {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+/* Accent color override for clean clinical teal controls */
+input[type="range"],
+input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+/* Ellosyn Entry Splash Animation */
+@keyframes ellosynLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ellosynTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    letter-spacing: 0.24em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.14em;
+  }
+}
+
+@keyframes ellosynBarFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.ellosyn-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 44%, #f0fdfa 0%, #ffffff 62%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+  cursor: pointer;
+}
+
+.ellosyn-splash.exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ellosyn-splash-logo {
+  width: 96px;
+  height: 96px;
+  padding: 12px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #d5e6e4;
+  box-shadow: 0 12px 32px rgba(15, 118, 110, 0.08);
+  animation: ellosynLogoIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ellosyn-splash-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ellosyn-splash-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f2424;
+  text-transform: uppercase;
+  animation: ellosynTextIn 0.7s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ellosyn-splash-sub {
+  font-size: 12px;
+  color: #526b6a;
+  font-weight: 500;
+  margin-top: -8px;
+  animation: ellosynLogoIn 0.6s 0.32s ease both;
+}
+
+.ellosyn-splash-track {
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  background: #e2eeed;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.ellosyn-splash-bar {
+  width: 100%;
+  height: 100%;
+  background: #0f766e;
+  transform-origin: left center;
+  animation: ellosynBarFill 1.25s 0.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }

@@ -106,13 +106,13 @@ export function MontageMiniWindow({ open, onClose, anatomy, montage, onSelectMon
               {edges.map(([a, b], i) => {
                 const [x1, y1] = POS_10_20[a];
                 const [x2, y2] = POS_10_20[b];
-                return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={montage === "longitudinal" ? "#ea580c" : "#1d4ed8"} strokeWidth="3" />;
+                return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={montage === "longitudinal" ? "#b45309" : "#0f766e"} strokeWidth="3" />;
               })}
 
               {Object.entries(POS_10_20).map(([lbl, [x, y]]) => (
                 <g key={lbl}>
-                  <circle cx={x} cy={y} r="10" fill="#ffffff" stroke={montage === "64ch" ? "#1d4ed8" : "#334155"} strokeWidth="1.5" />
-                  <text x={x} y={y + 3} textAnchor="middle" fontSize="8" fontWeight="700" fill="#0f172a">{lbl}</text>
+                  <circle cx={x} cy={y} r="10" fill="#ffffff" stroke={montage === "64ch" ? "#0f766e" : "#334155"} strokeWidth="1.5" />
+                  <text x={x} y={y + 3} textAnchor="middle" fontSize="8" fontWeight="700" fill="#0f2424">{lbl}</text>
                 </g>
               ))}
             </svg>
@@ -207,11 +207,11 @@ export function FiltersMiniWindow({
 }
 
 const CAT_COLORS = {
-  spikes: { bg: "#fef2f2", fg: "#dc2626", label: "SPIKE" },
-  ictal: { bg: "#fff7ed", fg: "#ea580c", label: "ICTAL" },
-  spindles: { bg: "#eff6ff", fg: "#1d4ed8", label: "SPINDLE" },
-  slowing: { bg: "#f3e8ff", fg: "#7e22ce", label: "SLOWING" },
-  evoked: { bg: "#ecfdf5", fg: "#047857", label: "EVOKED" },
+  spikes: { bg: "#fef2f2", fg: "#b91c1c", label: "SPIKE" },
+  ictal: { bg: "#fffbeb", fg: "#b45309", label: "ICTAL" },
+  spindles: { bg: "#f0fdfa", fg: "#0f766e", label: "SPINDLE" },
+  slowing: { bg: "#f1f5f9", fg: "#475569", label: "SLOWING" },
+  evoked: { bg: "#f0fdfa", fg: "#115e59", label: "EVOKED" },
 };
 
 function fmtClock(sec) {

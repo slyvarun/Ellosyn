@@ -134,7 +134,7 @@ export default function Brain3DViewer({ anatomy, windowData, title, subtitle, co
     // Peak markers rendered cleanly visible through semi-transparent cortex
     const predMarker = new THREE.Mesh(
       new THREE.SphereGeometry(4.5, 20, 20),
-      new THREE.MeshBasicMaterial({ color: 0x1d4ed8, depthTest: false })
+      new THREE.MeshBasicMaterial({ color: 0x0f766e, depthTest: false })
     );
     predMarker.renderOrder = 10;
     scene.add(predMarker);
@@ -295,10 +295,10 @@ export default function Brain3DViewer({ anatomy, windowData, title, subtitle, co
       <div className="card-header" style={{ padding: compact ? "6px 10px" : "8px 12px" }}>
         <div>
           <div className="card-title" style={{ fontSize: compact ? 12 : undefined }}>
-            {title || "3D Cortical Brain Model (FreeSurfer fsaverage · Semi-Transparent)"}
+            {title || "3D Cortical Brain Model"}
           </div>
           <div className="card-sub" style={{ fontSize: compact ? 10 : undefined }}>
-            {subtitle || "Blue dot: Predicted peak · Green ring: Ground truth"}
+            {subtitle || "Teal dot: Peak dipole · Green ring: Reference"}
           </div>
         </div>
         <div style={{ display: "flex", gap: 3, flexWrap: "wrap" }}>

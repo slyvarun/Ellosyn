@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-const REGION_PALETTE = ["#1d4ed8", "#0f766e", "#b45309", "#7e22ce"];
+const REGION_PALETTE = ["#0f766e", "#334155", "#0e7490", "#475569"];
 const MIN_SEL_S = 0.2;
 const NICE_SCALE_UV = [0.5, 1, 2, 5, 10, 25, 50, 100, 250];
 
@@ -259,18 +259,18 @@ export default function ChannelWavesPanel({
         }
       }
 
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = "#0f2424";
       ctx.font = "700 11px sans-serif";
       ctx.fillText("Global Field Power", 8, gfpTop + 14);
-      ctx.fillStyle = "#1d4ed8";
+      ctx.fillStyle = "#0f766e";
       ctx.font = "10px sans-serif";
       ctx.fillText(`Peak ${gfpMax.toFixed(2)} µV`, 8, gfpTop + 28);
 
       ctx.strokeStyle = "#cbd5e1";
       ctx.strokeRect(padL, gfpTop, plotW, gfpH);
 
-      ctx.fillStyle = "rgba(29, 78, 216, 0.14)";
-      ctx.strokeStyle = "#1d4ed8";
+      ctx.fillStyle = "rgba(15, 118, 110, 0.12)";
+      ctx.strokeStyle = "#0f766e";
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(padL, gfpTop + gfpH);
@@ -343,7 +343,7 @@ export default function ChannelWavesPanel({
       for (let c = 0; c < nCh; c++) {
         const ch = visibleChannels[c];
         const yc = padT + (c + 0.5) * rowH;
-        ctx.strokeStyle = selectedIdx !== null ? "#dc2626" : c % 2 === 0 ? "#1e293b" : "#1d4ed8";
+        ctx.strokeStyle = selectedIdx !== null ? "#b91c1c" : c % 2 === 0 ? "#1e293b" : "#0f766e";
         ctx.lineWidth = selectedIdx !== null ? 1.6 : 1.15;
         ctx.beginPath();
         for (let t = 0; t < nSamp; t++) {
@@ -371,9 +371,9 @@ export default function ChannelWavesPanel({
       const selDur = Math.max(0, activeSlice.endS - activeSlice.startS);
       const tooShort = activeSlice.dragging && selDur < MIN_SEL_S;
       if (sx1 - sx0 >= 1) {
-        ctx.fillStyle = tooShort ? "rgba(217, 119, 6, 0.14)" : "rgba(29, 78, 216, 0.12)";
+        ctx.fillStyle = tooShort ? "rgba(180, 83, 9, 0.12)" : "rgba(15, 118, 110, 0.11)";
         ctx.fillRect(sx0, padT, sx1 - sx0, plotH);
-        ctx.strokeStyle = tooShort ? "#d97706" : "#1d4ed8";
+        ctx.strokeStyle = tooShort ? "#b45309" : "#0f766e";
         ctx.lineWidth = 1.6;
         ctx.setLineDash(tooShort ? [4, 3] : []);
         ctx.beginPath();
@@ -390,7 +390,7 @@ export default function ChannelWavesPanel({
         ctx.font = "700 10px sans-serif";
         const tw = ctx.measureText(pillTxt).width + 12;
         const px = Math.min(w - tw - 6, Math.max(padL + 4, sx0 + 4));
-        ctx.fillStyle = tooShort ? "#b45309" : "#1d4ed8";
+        ctx.fillStyle = tooShort ? "#b45309" : "#0f766e";
         ctx.fillRect(px, padT + 2, tw, 16);
         ctx.fillStyle = "#ffffff";
         ctx.fillText(pillTxt, px + 6, padT + 13);
@@ -399,7 +399,7 @@ export default function ChannelWavesPanel({
 
     // Hover Latency Vertical Hairline
     if (hoverX !== null && hoverX >= padL && hoverX <= padL + plotW && !dragRange) {
-      ctx.strokeStyle = "#0284c7";
+      ctx.strokeStyle = "#0d9488";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(hoverX, padT);
@@ -437,7 +437,7 @@ export default function ChannelWavesPanel({
       style={{
         height: "100%",
         overflow: "hidden",
-        border: selectingForSource ? "2px solid #2563eb" : undefined,
+        border: selectingForSource ? "2px solid #0f766e" : undefined,
       }}
     >
       <div className="card-header" style={{ padding: "6px 12px", flexWrap: "wrap", gap: 6 }}>
@@ -454,9 +454,9 @@ export default function ChannelWavesPanel({
                 <button
                   className="btn-chip active"
                   onClick={() => onLocalizeSelection?.()}
-                  title="Run eLORETA + OmniNet-ESI & Compare on selected slice"
+                  title="Open source localization for selected slice"
                 >
-                  Localize & Compare
+                  Localize &amp; Compare
                 </button>
                 <button
                   className="btn-chip"
@@ -467,13 +467,13 @@ export default function ChannelWavesPanel({
                 </button>
               </div>
             ) : (
-              <span className="badge" style={{ color: "#475569" }}>
-                Click "Source Localization" to pick a &gt;= 0.20s slice
+              <span className="badge" style={{ color: "#526b6a" }}>
+                Click &quot;Source Localization&quot; to select a &ge; 0.20s window
               </span>
             )}
           </div>
           <div className="card-sub">
-            {windowData?.filters?.band === "raw" ? "Raw Unfiltered HDF5 Signal" : `Filtered (${windowData?.filters?.band})`} ·
+            {windowData?.filters?.band === "raw" ? "Raw EEG" : `Filtered (${windowData?.filters?.band})`} ·
             {windowData?.start_s ?? 0}s – {((windowData?.start_s ?? 0) + (windowData?.duration_s ?? 2)).toFixed(2)}s @ {windowData?.fs ?? 100} Hz
           </div>
         </div>
@@ -579,8 +579,8 @@ export default function ChannelWavesPanel({
       {selectingForSource && (
         <div
           style={{
-            background: "#eff6ff",
-            borderBottom: "1px solid #bfdbfe",
+            background: "#f0fdfa",
+            borderBottom: "1px solid #b2d8d5",
             padding: "5px 12px",
             display: "flex",
             alignItems: "center",
@@ -589,8 +589,8 @@ export default function ChannelWavesPanel({
             flexShrink: 0,
           }}
         >
-          <span style={{ fontSize: 12, fontWeight: 700, color: "#1d4ed8" }}>
-            Selection Mode Active: Click & drag across the EEG waveform below (min 0.20s) — Source Localization opens automatically on release.
+          <span style={{ fontSize: 12, fontWeight: 700, color: "#0f766e" }}>
+            Selection Mode: Click and drag across the EEG waveform (&ge; 0.20s) to open Source Localization.
           </span>
           <button className="btn-chip" onClick={() => onCancelSelectionMode?.()}>
             Cancel

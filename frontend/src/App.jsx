@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import LoginView from "./components/LoginView.jsx";
+import EntrySplash from "./components/EntrySplash.jsx";
 import PatientManagementView from "./components/PatientManagementView.jsx";
 import ChannelWavesPanel from "./components/ChannelWavesPanel.jsx";
 import SourceLocalizationModal from "./components/SourceLocalizationModal.jsx";
@@ -34,11 +35,11 @@ function formatClock(sec) {
 }
 
 const CAT_COLORS = {
-  spikes: { bg: "#fef2f2", fg: "#dc2626", label: "SPIKE" },
-  ictal: { bg: "#fff7ed", fg: "#ea580c", label: "ICTAL" },
-  spindles: { bg: "#eff6ff", fg: "#1d4ed8", label: "SPINDLE" },
-  slowing: { bg: "#f3e8ff", fg: "#7e22ce", label: "SLOWING" },
-  evoked: { bg: "#ecfdf5", fg: "#047857", label: "EVOKED" },
+  spikes: { bg: "#fef2f2", fg: "#b91c1c", label: "SPIKE" },
+  ictal: { bg: "#fffbeb", fg: "#b45309", label: "ICTAL" },
+  spindles: { bg: "#f0fdfa", fg: "#0f766e", label: "SPINDLE" },
+  slowing: { bg: "#f1f5f9", fg: "#475569", label: "SLOWING" },
+  evoked: { bg: "#f0fdfa", fg: "#115e59", label: "EVOKED" },
 };
 
 function TimelineRibbon({ timeline, startS, durationS, onJump }) {
@@ -64,11 +65,11 @@ function TimelineRibbon({ timeline, startS, durationS, onJump }) {
       const b = bins[i];
       const x = i * bw;
       const barH = Math.max(2, (b.eeg_rms / maxRms) * (h - 6));
-      if (b.category === "spikes") ctx.fillStyle = "#dc2626";
-      else if (b.category === "ictal") ctx.fillStyle = "#ea580c";
-      else if (b.category === "spindles") ctx.fillStyle = "#1d4ed8";
-      else if (b.category === "slowing") ctx.fillStyle = "#7e22ce";
-      else if (b.event_id >= 0) ctx.fillStyle = "#047857";
+      if (b.category === "spikes") ctx.fillStyle = "#b91c1c";
+      else if (b.category === "ictal") ctx.fillStyle = "#b45309";
+      else if (b.category === "spindles") ctx.fillStyle = "#0f766e";
+      else if (b.category === "slowing") ctx.fillStyle = "#64748b";
+      else if (b.event_id >= 0) ctx.fillStyle = "#115e59";
       else ctx.fillStyle = "#cbd5e1";
       ctx.fillRect(x, h - barH, Math.max(1, bw - 0.5), barH);
     }
@@ -76,9 +77,9 @@ function TimelineRibbon({ timeline, startS, durationS, onJump }) {
     const durTotal = Math.max(1, timeline.duration_s);
     const curX = (startS / durTotal) * w;
     const curW = Math.max(3, (durationS / durTotal) * w);
-    ctx.fillStyle = "rgba(29, 78, 216, 0.16)";
+    ctx.fillStyle = "rgba(15, 118, 110, 0.16)";
     ctx.fillRect(curX, 0, curW, h);
-    ctx.strokeStyle = "#1d4ed8";
+    ctx.strokeStyle = "#0f766e";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(curX, 0);
@@ -112,6 +113,7 @@ function TimelineRibbon({ timeline, startS, durationS, onJump }) {
 }
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
   const [user, setUser] = useState(() => {
     try {
       const saved = sessionStorage.getItem("ellosyn_user");
@@ -394,19 +396,27 @@ export default function App() {
 
   // SLIDE 1: LOGIN PAGE
   if (!user) {
-    return <LoginView onAuthenticated={handleAuth} />;
+    return (
+      <>
+        {showSplash && <EntrySplash onDone={() => setShowSplash(false)} />}
+        <LoginView onAuthenticated={handleAuth} />
+      </>
+    );
   }
 
   const counts = timeline?.category_counts || {};
 
   return (
     <div className="app-shell">
+      {showSplash && <EntrySplash onDone={() => setShowSplash(false)} />}
       {/* Top Clinical Navigation */}
       <header className="topbar">
         <div className="brand">
-          <div className="brand-mark">EO</div>
+          <div className="brand-mark">
+            <img src="/ellosyn-logo.png" alt="Ellosyn" />
+          </div>
           <div>
-            <div className="brand-title">Ellosyn Omni-1 · eLORETA Workstation</div>
+            <div className="brand-title">Ellosyn</div>
             <div className="brand-sub">
               @{user.username} · {user.full_name}
             </div>
@@ -597,14 +607,14 @@ export default function App() {
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-              <span className="badge" style={{ background: "#fef2f2", color: "#dc2626", borderColor: "#fecaca" }}>
+              <span className="badge badge-red">
                 Spikes: {counts.spikes || 0}
               </span>
-              <span className="badge" style={{ background: "#fff7ed", color: "#ea580c", borderColor: "#fed7aa" }}>
+              <span className="badge" style={{ background: "#fffbeb", color: "#b45309", borderColor: "#fde68a" }}>
                 Ictal: {counts.ictal || 0}
               </span>
               <span className="badge badge-blue">Spindles: {counts.spindles || 0}</span>
-              <span className="badge" style={{ background: "#f3e8ff", color: "#7e22ce", borderColor: "#e9d5ff" }}>
+              <span className="badge" style={{ background: "#f1f5f9", color: "#475569", borderColor: "#cbd5e1" }}>
                 Slowing: {counts.slowing || 0}
               </span>
             </div>

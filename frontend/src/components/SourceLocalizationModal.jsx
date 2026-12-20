@@ -77,7 +77,7 @@ function SelectedSlicePlayer({
       const ySc = (h * 0.4) / maxTr;
       ctx.lineWidth = 0.85;
       for (let c = 0; c < traces.length; c++) {
-        ctx.strokeStyle = c % 2 === 0 ? "rgba(100, 116, 139, 0.35)" : "rgba(59, 130, 246, 0.30)";
+        ctx.strokeStyle = c % 2 === 0 ? "rgba(82, 107, 106, 0.35)" : "rgba(15, 118, 110, 0.30)";
         ctx.beginPath();
         for (let t = 0; t < nS; t++) {
           const px = (t / Math.max(1, nS - 1)) * w;
@@ -92,8 +92,8 @@ function SelectedSlicePlayer({
     // GFP envelope along bottom/overlay
     if (gfp.length === nS) {
       const gMax = Math.max(1e-6, ...gfp);
-      ctx.fillStyle = "rgba(29, 78, 216, 0.12)";
-      ctx.strokeStyle = "#1d4ed8";
+      ctx.fillStyle = "rgba(15, 118, 110, 0.12)";
+      ctx.strokeStyle = "#0f766e";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(0, h);
@@ -119,7 +119,7 @@ function SelectedSlicePlayer({
     // Playhead cursor line
     const frac = Math.max(0, Math.min(1, (curTimeS - selStartS) / selDurS));
     const px = frac * w;
-    ctx.strokeStyle = activeFrame ? "#dc2626" : "#059669";
+    ctx.strokeStyle = activeFrame ? "#b91c1c" : "#0f766e";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(px, 0);
@@ -295,12 +295,12 @@ function AxialCompareCard({ eloreta, omninet, mriVolume }) {
         )}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-        <div style={{ textAlign: "center", background: "#0f172a", borderRadius: 6, padding: 4 }}>
+        <div style={{ textAlign: "center", background: "#102424", borderRadius: 6, padding: 4 }}>
           <div style={{ fontSize: 10, color: "#cbd5e1", fontWeight: 700, marginBottom: 2 }}>eLORETA Axial</div>
           <canvas ref={eloCanvasRef} style={{ width: "100%", maxHeight: 106, objectFit: "contain", borderRadius: 4, display: "block" }} />
         </div>
-        <div style={{ textAlign: "center", background: "#0f172a", borderRadius: 6, padding: 4 }}>
-          <div style={{ fontSize: 10, color: "#93c5fd", fontWeight: 700, marginBottom: 2 }}>OmniNet-ESI Axial</div>
+        <div style={{ textAlign: "center", background: "#102424", borderRadius: 6, padding: 4 }}>
+          <div style={{ fontSize: 10, color: "#cce7e4", fontWeight: 700, marginBottom: 2 }}>Deep Learning Axial</div>
           <canvas ref={omniCanvasRef} style={{ width: "100%", maxHeight: 106, objectFit: "contain", borderRadius: 4, display: "block" }} />
         </div>
       </div>
@@ -316,11 +316,11 @@ function ComparisonThirdPanel({ compareData, eloretaView, omninetView, compareLo
 
   const winnerBadge = gt
     ? gt.winner === "OmniNet-ESI"
-      ? { cls: "badge badge-green", text: `Winner: OmniNet-ESI (GLE Δ ${gt.gle_delta_mm > 0 ? "+" : ""}${gt.gle_delta_mm} mm)` }
+      ? { cls: "badge badge-green", text: `Closer to Reference: Deep Learning (GLE Δ ${gt.gle_delta_mm > 0 ? "+" : ""}${gt.gle_delta_mm} mm)` }
       : gt.winner === "eLORETA"
-        ? { cls: "badge badge-red", text: `Winner: eLORETA (GLE Δ +${Math.abs(gt.gle_delta_mm)} mm)` }
+        ? { cls: "badge badge-red", text: `Closer to Reference: eLORETA (GLE Δ +${Math.abs(gt.gle_delta_mm)} mm)` }
         : { cls: "badge badge-blue", text: "Result: Tie in GLE" }
-    : { cls: "badge", text: "Unlabeled Clinical Recording (Physics Metrics)" };
+    : { cls: "badge", text: "Clinical Study (No Reference Map)" };
 
   const fmtDelta = (val, unit = "", lowerIsBetter = true) => {
     if (val === undefined || val === null) return "—";
@@ -337,7 +337,7 @@ function ComparisonThirdPanel({ compareData, eloretaView, omninetView, compareLo
     <div className="card" style={{ height: "100%", overflow: "hidden" }}>
       <div className="card-header" style={{ padding: "5px 10px" }}>
         <div>
-          <div className="card-title" style={{ fontSize: 12 }}>3. Model Comparison Panel (eLORETA vs OmniNet-ESI)</div>
+          <div className="card-title" style={{ fontSize: 12 }}>3. Comparison Summary</div>
           <div className="card-sub" style={{ fontSize: 10 }}>
             {compareData
               ? `Slice ${compareData.sel_start_s.toFixed(2)}s–${compareData.sel_end_s.toFixed(2)}s (${compareData.sel_duration_s.toFixed(2)}s) · ${compareData.elapsed_ms} ms`
@@ -377,7 +377,7 @@ function ComparisonThirdPanel({ compareData, eloretaView, omninetView, compareLo
               <tr style={{ background: "#f1f5f9", color: "#334155", textAlign: "left" }}>
                 <th style={{ padding: "4px 6px" }}>Metric</th>
                 <th style={{ padding: "4px 6px" }}>eLORETA</th>
-                <th style={{ padding: "4px 6px" }}>OmniNet-ESI</th>
+                <th style={{ padding: "4px 6px" }}>Deep Learning</th>
                 <th style={{ padding: "4px 6px" }}>Delta</th>
               </tr>
             </thead>
@@ -385,7 +385,7 @@ function ComparisonThirdPanel({ compareData, eloretaView, omninetView, compareLo
               <tr style={{ borderTop: "1px solid #e2e8f0" }}>
                 <td style={{ padding: "3px 6px", fontWeight: 600 }}>Peak Lobe</td>
                 <td style={{ padding: "3px 6px" }}>{elo ? `#${elo.peak_dipole} ${elo.peak_lobe}` : "—"}</td>
-                <td style={{ padding: "3px 6px", color: "#1d4ed8", fontWeight: 600 }}>{omni ? `#${omni.peak_dipole} ${omni.peak_lobe}` : "—"}</td>
+                <td style={{ padding: "3px 6px", color: "#0f766e", fontWeight: 600 }}>{omni ? `#${omni.peak_dipole} ${omni.peak_lobe}` : "—"}</td>
                 <td style={{ padding: "3px 6px" }}>{cmp ? `${cmp.peak_separation_mm} mm` : "—"}</td>
               </tr>
               <tr style={{ borderTop: "1px solid #e2e8f0" }}>
@@ -520,8 +520,8 @@ export default function SourceLocalizationModal({
           }}
         >
           <div>
-            <div style={{ fontWeight: 700, fontSize: 14, color: "#0f172a", display: "flex", alignItems: "center", gap: 8 }}>
-              <span>{isCompare ? "3-Panel Source Localization Comparison (eLORETA vs OmniNet-ESI)" : "3D Brain & Axis Source Localization"}</span>
+            <div style={{ fontWeight: 700, fontSize: 14, color: "#0f2424", display: "flex", alignItems: "center", gap: 8 }}>
+              <span>{isCompare ? "Source Localization Comparison" : "Cortical Source Localization"}</span>
               {patient && <span className="badge badge-blue">{patient.case_id || patient.id}</span>}
               {!isCompare && singleView && <span className="badge badge-red">{singleView.peak_lobe}</span>}
               {selection && (
@@ -540,13 +540,13 @@ export default function SourceLocalizationModal({
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
             <div style={{ display: "flex", gap: 2, background: "#f1f5f9", padding: 2, borderRadius: 6, border: "1px solid #e2e8f0" }}>
               <button className={`btn-chip ${modalMode === "omninet" ? "active" : ""}`} onClick={() => onChangeModalMode("omninet")}>
-                OmniNet-ESI (DL)
+                Deep Learning
               </button>
               <button className={`btn-chip ${modalMode === "eloreta" ? "active" : ""}`} onClick={() => onChangeModalMode("eloreta")}>
-                eLORETA (Classical)
+                eLORETA
               </button>
               <button className={`btn-chip ${modalMode === "compare" ? "active" : ""}`} onClick={() => onChangeModalMode("compare")}>
-                Compare Both (3-Panel)
+                Compare Both
               </button>
             </div>
 
@@ -636,14 +636,14 @@ export default function SourceLocalizationModal({
               <Brain3DViewer
                 anatomy={anatomy}
                 windowData={eloretaView}
-                title={`1. Classical eLORETA (λ=${lam})`}
+                title={`1. eLORETA (λ=${lam})`}
                 subtitle={eloretaView ? `#${eloretaView.peak_dipole} · ${eloretaView.peak_lobe} @ ${eloretaView.peak_time_s}s` : "Solving..."}
                 compact
               />
               <Brain3DViewer
                 anatomy={anatomy}
                 windowData={omninetView}
-                title="2. OmniNet-ESI (Hybrid DL)"
+                title="2. Deep Learning (OmniNet)"
                 subtitle={omninetView ? `#${omninetView.peak_dipole} · ${omninetView.peak_lobe} @ ${omninetView.peak_time_s}s` : "Solving..."}
                 compact
               />

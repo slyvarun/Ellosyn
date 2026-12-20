@@ -14,9 +14,9 @@ export default function BenchmarksModalView({ benchmarks }) {
       <div className="card" style={{ overflow: "hidden" }}>
         <div className="card-header" style={{ padding: "8px 12px" }}>
           <div>
-            <div className="card-title">IEEE Benchmark Table: Classical eLORETA vs OmniNet-ESI (128-Ch)</div>
+            <div className="card-title">Validation Metrics: eLORETA vs Deep Learning (128-Ch)</div>
             <div className="card-sub">
-              Checkpoint: epoch {benchmarks.ieee_table?.checkpoint_epoch ?? "—"} · {benchmarks.ieee_table?.n_params ?? "10,466"} params · Exact symmetric GLE & Cortical EMD
+              Epoch {benchmarks.ieee_table?.checkpoint_epoch ?? "—"} · {benchmarks.ieee_table?.n_params ?? "10,466"} params · Geodesic Localization Error &amp; EMD
             </div>
           </div>
         </div>
@@ -41,11 +41,11 @@ export default function BenchmarksModalView({ benchmarks }) {
                   <td style={{ fontWeight: 600 }}>{r.split.replace("test/", "").replace(".mat", "")}</td>
                   <td>{r.trials}</td>
                   <td>{r.eloreta_GLE_mm_mean}</td>
-                  <td style={{ fontWeight: 700, color: r.omninet_GLE_mm_mean <= r.eloreta_GLE_mm_mean ? "#047857" : "#b45309" }}>
+                  <td style={{ fontWeight: 700, color: r.omninet_GLE_mm_mean <= r.eloreta_GLE_mm_mean ? "#0f766e" : "#b45309" }}>
                     {r.omninet_GLE_mm_mean}
                   </td>
                   <td>{r.eloreta_EMD_mm_mean}</td>
-                  <td style={{ fontWeight: 700, color: "#047857" }}>{r.omninet_EMD_mm_mean}</td>
+                  <td style={{ fontWeight: 700, color: "#0f766e" }}>{r.omninet_EMD_mm_mean}</td>
                   <td>{r.omninet_Pearson_r_mean}</td>
                 </tr>
               ))}
@@ -58,8 +58,8 @@ export default function BenchmarksModalView({ benchmarks }) {
         <div className="card" style={{ overflow: "hidden" }}>
           <div className="card-header" style={{ padding: "8px 12px" }}>
             <div>
-              <div className="card-title">Real Human AudVis N100 (OmniNet-ESI)</div>
-              <div className="card-sub">128-Ch & Zero-Shot 64-Ch localization check</div>
+              <div className="card-title">Human Auditory / Visual N100 Check</div>
+              <div className="card-sub">128-Ch &amp; 64-Ch localization summary</div>
             </div>
           </div>
           <div className="card-body" style={{ padding: 8, overflow: "hidden" }}>

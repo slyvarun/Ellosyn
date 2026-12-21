@@ -1,6 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-const REGION_PALETTE = ["#0f766e", "#334155", "#0e7490", "#475569"];
+const REGION_PALETTE = [
+  "#0f766e",
+  "#2563eb",
+  "#dc2626",
+  "#d97706",
+  "#7c3aed",
+  "#059669",
+  "#db2777",
+  "#0284c7",
+];
 const MIN_SEL_S = 0.2;
 const NICE_SCALE_UV = [0.5, 1, 2, 5, 10, 25, 50, 100, 250];
 
@@ -224,9 +233,10 @@ export default function ChannelWavesPanel({
 
       for (let c = 0; c < nCh; c++) {
         const ch = visibleChannels[c];
-        ctx.strokeStyle = selectedIdx !== null ? "#dc2626" : REGION_PALETTE[Math.floor((c * 4) / Math.max(1, nCh))];
-        ctx.globalAlpha = nCh > 32 && selectedIdx === null ? 0.35 : 0.75;
-        ctx.lineWidth = nCh > 32 ? 0.9 : 1.15;
+        const colIdx = Math.floor((c * REGION_PALETTE.length) / Math.max(1, nCh));
+        ctx.strokeStyle = selectedIdx !== null ? "#dc2626" : REGION_PALETTE[colIdx];
+        ctx.globalAlpha = nCh > 32 && selectedIdx === null ? 0.45 : 0.85;
+        ctx.lineWidth = nCh > 32 ? 1.0 : 1.25;
         ctx.beginPath();
         for (let t = 0; t < nSamp; t++) {
           const px = padL + (t / Math.max(1, nSamp - 1)) * plotW;
@@ -326,9 +336,15 @@ export default function ChannelWavesPanel({
           ctx.stroke();
         }
 
+        const rowCol = REGION_PALETTE[c % REGION_PALETTE.length];
+        ctx.fillStyle = selectedIdx !== null ? "#b91c1c" : rowCol;
+        ctx.beginPath();
+        ctx.arc(9, yc, 3, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.fillStyle = "#0f172a";
         ctx.font = "600 11px sans-serif";
-        ctx.fillText(ch.label, 8, yc + 4);
+        ctx.fillText(ch.label, 16, yc + 4);
         ctx.fillStyle = "#64748b";
         ctx.font = "9px sans-serif";
         ctx.fillText(`${ch.rms}`, 88, yc + 4);
@@ -343,8 +359,8 @@ export default function ChannelWavesPanel({
       for (let c = 0; c < nCh; c++) {
         const ch = visibleChannels[c];
         const yc = padT + (c + 0.5) * rowH;
-        ctx.strokeStyle = selectedIdx !== null ? "#b91c1c" : c % 2 === 0 ? "#1e293b" : "#0f766e";
-        ctx.lineWidth = selectedIdx !== null ? 1.6 : 1.15;
+        ctx.strokeStyle = selectedIdx !== null ? "#b91c1c" : REGION_PALETTE[c % REGION_PALETTE.length];
+        ctx.lineWidth = selectedIdx !== null ? 1.6 : 1.2;
         ctx.beginPath();
         for (let t = 0; t < nSamp; t++) {
           const px = padL + (t / Math.max(1, nSamp - 1)) * plotW;

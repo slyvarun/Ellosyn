@@ -73,7 +73,7 @@ export default function PatientManagementView({
               <table className="clean-table">
                 <thead>
                   <tr>
-                    <th>Case ID</th>
+                    <th style={{ width: 54 }}>S.NO</th>
                     <th>Patient Name</th>
                     <th>Age / Sex</th>
                     <th>Duration</th>
@@ -84,9 +84,9 @@ export default function PatientManagementView({
                   </tr>
                 </thead>
                 <tbody>
-                  {pageItems.map((p) => (
+                  {pageItems.map((p, idx) => (
                     <tr key={p.id}>
-                      <td><span className="badge badge-blue">{p.case_id || p.id}</span></td>
+                      <td style={{ fontWeight: 700, color: "#0f2424" }}>{safePage * perPage + idx + 1}</td>
                       <td style={{ fontWeight: 700 }}>{p.name}</td>
                       <td>{p.age ?? "—"} / {p.sex || "—"}</td>
                       <td>{fmtDur(p.duration_s)}</td>

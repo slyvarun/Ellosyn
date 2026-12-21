@@ -75,9 +75,11 @@ function SelectedSlicePlayer({
       }
       const cy = h * 0.5;
       const ySc = (h * 0.4) / maxTr;
-      ctx.lineWidth = 0.85;
+      const MINI_COLORS = ["#0f766e", "#2563eb", "#dc2626", "#d97706", "#7c3aed", "#059669", "#db2777", "#0284c7"];
+      ctx.lineWidth = 0.9;
+      ctx.globalAlpha = 0.55;
       for (let c = 0; c < traces.length; c++) {
-        ctx.strokeStyle = c % 2 === 0 ? "rgba(82, 107, 106, 0.35)" : "rgba(15, 118, 110, 0.30)";
+        ctx.strokeStyle = MINI_COLORS[c % MINI_COLORS.length];
         ctx.beginPath();
         for (let t = 0; t < nS; t++) {
           const px = (t / Math.max(1, nS - 1)) * w;
@@ -87,6 +89,7 @@ function SelectedSlicePlayer({
         }
         ctx.stroke();
       }
+      ctx.globalAlpha = 1.0;
     }
 
     // GFP envelope along bottom/overlay
